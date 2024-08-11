@@ -54,3 +54,8 @@ Blocks need a number of different files. It is advised to copy a similar file an
 3. A .png file named "block_name" in src/main/resources/assets/project_mistborn/textures/block.
 4. A .json file for the recipe (if applicable) in src/main/resources/data/project_mistborn/recipes/. The name for this file may vary depending on what is being crafted (e.g. steel_block_from_steel_ingot.json or steel_pickaxe.json).
 5. A .json file named "block_name" in src/main/resources/data/project_mistborn/loot_tables/blocks/.
+
+Blocks will need to be added to tool files which can be found in:
+1. src/main/resources/data/minecraft/tags/blocks/ (Required Tool Level Stone-Diamond)
+2. src/main/resources/data/forge/tags/blocks/ (Required Tool Level Netherite)
+3. src/main/resources/data/minecraft/tags/blocks/mineable (Required Tools)

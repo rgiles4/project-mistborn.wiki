@@ -6,9 +6,10 @@ When in doubt: External Dependencies -> Gradle: net.minecraft:client:extra:1.20.
 ## Creating New Things
 
 ### Adding to the Creative Tab
-When an item, block, tool, etc. is created, make sure to add it to the ModCreativeModTabs Class, otherwise it will not appear in one of the creative filter tabs. Follow the same pattern as the other items added. Refer to comments with any formatting questions.
+When an item, block, tool, etc. is created, make sure to add it to the ModCreativeModeTabs Class, otherwise it will not appear in one of the creative filter tabs. Follow the same pattern as the other items added. Refer to comments with any formatting questions.
 ```
-pOutput.accempt(ModItems.UNIQUE_IDENTIFIER.get());
+pOutput.accept(ModItems.UNIQUE_IDENTIFIER.get());
+pOutput.accept(ModBlocks.UNIQUE_IDENTIFIER.get());
 ```
 UNIQUE_IDENTIFIER refers to the name of the item method as defined in the ModItems or ModBlocks Class.
 

@@ -48,6 +48,8 @@ Blocks that would drop experience, such as gemstone ores, need a method that use
 1. UNIQUE_IDENTIFIER will be the method name that is referenced in Classes as ModBlocks objects.
 2. "block_name" is a string that will be used to reference the item in JSON files.
 
+**NOTE:**_The code snippets above are not complete for block objects. You should instead copy an exiting method that exists in the ModBlocks Class already._
+
 Blocks need a number of different files. It is advised to copy a similar file and change the fields to match the block being referenced. Blockss require the following files in the following directories:
 
 1. A .json file named "block_name" in src/main/resources/assets/project_mistborn/models/block/.

@@ -6,6 +6,7 @@ When in doubt: External Dependencies -> Gradle: net.minecraft:client:extra:1.20.
 ## Creating New Things
 
 ### Adding to the Creative Tab
+***
 When an item, block, tool, etc. is created, make sure to add it to the ModCreativeModeTabs Class, otherwise it will not appear in one of the creative filter tabs. Follow the same pattern as the other items added. Refer to comments with any formatting questions.
 ```
 pOutput.accept(ModItems.UNIQUE_IDENTIFIER.get());
@@ -14,6 +15,7 @@ pOutput.accept(ModBlocks.UNIQUE_IDENTIFIER.get());
 UNIQUE_IDENTIFIER refers to the name of the item method as defined in the ModItems or ModBlocks Class.
 
 ### Adding to the lang File
+***
 All items and blocks must be referenced in the en_us.json file or they will not be named appropriately in game. Follow the example below:
 ```
 "item.projectmistborn.item_name": "{Name to appear in game}"
@@ -21,6 +23,7 @@ All items and blocks must be referenced in the en_us.json file or they will not 
 "item_name" referrs to the name defined in the ModItems or ModBlocks Class method relating to that item.
 
 ### Creating Items
+***
 Items must first have a method defined for them with a unique identifier in the ModItems Class.
 
 ```
@@ -33,6 +36,7 @@ public static final RegistryObject<Item> UNIQUE_IDENTIFIER = ITEMS.register("ite
 Data Generation will handle creating the .json files required for each item added to the mod. See "Data Generation" section.
 
 ### Creating Blocks
+***
 Blocks must first have a method defined for them with a unique identifier in the ModBlocks Class.
 ```
 public static final RegistryObject<Block> UNIQUE_IDENTIFIER = registerBlock("block_name", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.{Block to Copy})));
@@ -67,6 +71,7 @@ Generated .json files can be found in the src/generated directory.
 **NOTE:**_Data Generation does not affect the lang file or .png files. Both will need to be edited manually but will be linked automatically to the items once the .json files are generated._
 
 ### ModBlockStatesProvider Class
+***
 The ModBlockStatesProvider includes a method that generates .json files for blockstates and blockmodels. To add a new block, simply add another line under the proper comment section:
 ```
 blockWithItem(ModBlocks.UNIQUE_IDENTIFIER);
@@ -74,6 +79,7 @@ blockWithItem(ModBlocks.UNIQUE_IDENTIFIER);
 The blockWithItem method will generate a block where all sides will be the same texture. If this is not what you want, you will have to add and call another method to generate the block. You can find example methods by middle-mouse clicking on the "BlockStateProvider" extension in the Class declaration
 
 ### ModBlockTagGenerator Class
+***
 The ModBlockTagGenerator adds blocks and items to the applicable "tag" .json file. This will most commonly be used for adding blocks to the proper mining and tool tier.
 
 If a tag does not exist in the class already, simply add it by declaring:
@@ -87,15 +93,18 @@ this.tag(BlockTags.NEEDS_STONE_TOOL).add(ModBlocks.UNIQUE_IDENTIFIER.get(), ModB
 ```
 
 ### ModItemModelProvider Class
+***
 The ModItemModelProvider creates .json files in the ../models/item directory. All items that are _not blocks_ must be added to this file by calling the simpleItem method included.
 ```
 simpleItem(ModItems.UNIQUE_IDENTIFIER);
 ```
 
 ### ModItemTagGenerator Class
+***
 The ModItemTagGenerator functions similar to the ModBlockTagGenerator Class, in that it assigns items to tags. This is currently not in use but likely will be in the future.
 
 ### ModLootTableProvider + ModBlockLootTables Classes
+***
 The ModLootTableProvider returns a new Loot Table by creating a new ModBlockLootTables object.
 
 The ModBlockLootTables Class creates the loot table .json file for the added item. This Class uses pre-defined and custom methods to generate drop tables.
@@ -115,6 +124,7 @@ The ModBlocks objects should be the block that is being broken, where the ModIte
 Blocks that require more unique item drops will likely involve the creation of new methods. You can find example methods by middle-mouse clicking on the BlockLootSubProvider extension in the class declaration.
 
 ### ModRecipeProvider Class
+***
 The ModRecipeProvider generates .json files for item recipes. This is by far the biggest and most cluttered class as crafting recipes vary wildly.
 
 #### Smelting Recipes

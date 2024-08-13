@@ -13,7 +13,7 @@ pOutput.accept(ModBlocks.UNIQUE_IDENTIFIER.get());
 ```
 UNIQUE_IDENTIFIER refers to the name of the item method as defined in the ModItems or ModBlocks Class.
 
-### Adding to the lang File
+### Adding to the Lang File
 All items and blocks must be referenced in the en_us.json file or they will not be named appropriately in game. Follow the example below:
 ```
 "item.projectmistborn.item_name": "{Name to appear in game}"
@@ -44,7 +44,7 @@ Blocks that would drop experience, such as gemstone ores, need a method that use
 1. UNIQUE_IDENTIFIER will be the method name that is referenced in Classes as ModBlocks objects.
 2. "block_name" is a string that will be used to reference the item in JSON files.
 
-**NOTE:**_The code snippets above are not complete for block objects. You should instead copy an exiting method that exists in the ModBlocks Class already._
+**NOTE:** _The code snippets above are not complete for block objects. You should instead copy an exiting method that exists in the ModBlocks Class already._
 
 Data Generation will handle creating the .json files required for each item added to the mod. See "Data Generation" section.
 
@@ -60,11 +60,11 @@ Data Generation will handle creating the .json files required for each item adde
 7. ModRcipeProvider
 8. ModBlockLootTables found in the ../loot package
 
-To generate .json files for new items, run the runData Gradle function after adding the items to the necessary Classes. Running runData will regenerate all .json files for all items and may take an extended amount of time to complete the more items there are. This will also clutter your github stage with a bunch of "new" .json files each time you run it.
+To generate .json files for new items, **run the runData Gradle function after adding the items to the necessary Classes, otherwise they will not appear.** Running runData will regenerate all .json files for all items and may take an extended amount of time to complete the more items there are. This will also clutter your github stage with a bunch of "new" .json files each time you run it.
 
 Generated .json files can be found in the src/generated directory.
 
-**NOTE:**_Data Generation does not affect the lang file or .png files. Both will need to be edited manually but will be linked automatically to the items once the .json files are generated._
+**NOTE:** _Data Generation does not affect the lang file or .png files. Both will need to be edited manually but will be linked automatically to the items once the .json files are generated._
 
 ### ModBlockStatesProvider Class
 The ModBlockStatesProvider includes a method that generates .json files for blockstates and blockmodels. To add a new block, simply add another line under the proper comment section:
